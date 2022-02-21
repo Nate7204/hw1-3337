@@ -29,18 +29,14 @@ def problem_2():
     with open("cipher2.bin", "rb") as cipher_file:
         cipher_text = cipher_file.read()
     # BEGIN SOLUTION
-    block_len = len(cipher_text)/3
     key = bytes([1,2] * 8)
     iv = bytes([0] * 16)
-    i = 0
-    print(msg_len)
-    plain_text = bytearray();
-    while i < len(cipher_text):
-        c = AES.new(key, AES.MODE_CBC, iv)
-        modified_cipher_text = c.decrypt(cipher_text[i:block_len])
-        plain_text += modified_cipher_text
-        i+=block_len
-    # END SOLUTION
+    n = 16
+    chunks = [cipher_text[i:i+n] for i in range(0, len(cipher_text), n)]
+    chunks[0], chunks[1] = chunks[1], chunks[0]
+    final_cipher = chunks[0] + chunks[1] + chunks[2]
+    c = AES.new(key, AES.MODE_CBC, iv)
+    plain_text = c.decrypt(final_cipher)
 
     with open("plain2.txt", "wb") as plain_file:
         plain_file.write(plain_text)
