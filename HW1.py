@@ -62,13 +62,14 @@ def problem_4():
         cipher_text_a = cipher_file.read()
     with open("cipher4B.bin", "rb") as cipher_file:
         cipher_text_b = cipher_file.read()
-    print(plain_text_a)
     # BEGIN SOLUTION
-
+    # citing https://nitratine.net/blog/post/xor-python-byte-strings/ for help on this
+    key = bytes([_a ^ _b for _a, _b in zip(cipher_text_a, plain_text_a)])
+    plain_text = bytes([_a ^ _b for _a, _b in zip(cipher_text_b, key)])
     # END SOLUTION
 
     with open("plain4B.txt", "wb") as plain_file:
-        plain_file.write(plain_text_b)
+        plain_file.write(plain_text)
 
 
 def problem_5():
@@ -76,8 +77,19 @@ def problem_5():
         cipher_text = cipher_file.read()
 
     # BEGIN SOLUTION
-    plain_text = cipher_text
-    key = bytes([0] * 16)
+    #plain_text = bytearray()
+    #iv = bytes([0] * 16)
+    #for m in range(10):
+    #    for d in range(10):
+    #        for y in range(10):
+    #           key = bytes([m] + [d] + [y] + [0] * 13)
+    #           c = AES.new(key, AES.MODE_CBC, iv)
+    #           dec = c.decrypt(cipher_text)
+    #           byte_list = [dec[i:i+1] for i in range(len(dec))]
+    #           res = all(int.from_bytes(ele, "big") >= 0 and int.from_bytes(ele, "big") < 128 for ele in byte_list) 
+    #            if res:
+    #                plain_text = dec
+    #            #print(c.decrypt(cipher_text))
     # END SOLUTION
 
     with open("plain5.txt", "wb") as plain_file:
