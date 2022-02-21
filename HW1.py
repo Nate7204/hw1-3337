@@ -47,13 +47,12 @@ def problem_3():
         cipher_bmp = cipher_file.read()
     with open("msg3.bmp", "rb") as message_file:
         other_bmp = message_file.read()
-
     # BEGIN SOLUTION
-    modified_cipher_bmp = cipher_bmp
+    modified_cipher = other_bmp[:1000] + cipher_bmp[1000:]
     # END SOLUTION
 
     with open("cipher3_modified.bmp", "wb") as modified_cipher_file:
-        modified_cipher_file.write(modified_cipher_bmp)
+        modified_cipher_file.write(modified_cipher)
 
 
 def problem_4():
@@ -63,9 +62,9 @@ def problem_4():
         cipher_text_a = cipher_file.read()
     with open("cipher4B.bin", "rb") as cipher_file:
         cipher_text_b = cipher_file.read()
-
+    print(plain_text_a)
     # BEGIN SOLUTION
-    plain_text_b = cipher_text_b
+
     # END SOLUTION
 
     with open("plain4B.txt", "wb") as plain_file:
